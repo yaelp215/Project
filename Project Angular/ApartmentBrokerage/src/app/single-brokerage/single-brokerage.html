@@ -1,0 +1,70 @@
+@if (broker) {
+  <div class="broker-container">
+    <div class="broker-card">
+      <div class="card-header">
+        <div class="avatar-circle">
+          {{ broker.name.charAt(0) }}
+        </div>
+        <h2>{{ broker.name }}</h2>
+        <span class="badge">מתווך מורשה</span>
+      </div>
+
+      <div class="card-body">
+      
+
+        <div class="info-row">
+          <span class="icon">📞</span>
+          <span class="label">טלפון:</span>
+          <span class="value">{{ broker.phoneNumber }}</span>
+        </div>
+
+        <div class="info-row">
+          <span class="icon">✉️</span>
+          <span class="label">אימייל:</span>
+          <span class="value">{{ broker.email }}</span>
+        </div>
+
+        <div class="stats-container">
+          <div class="stat-box">
+            <span class="stat-num">{{ broker.NumberOfSales }}</span>
+            <span class="stat-label">מכירות</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">{{ broker.BrokeragePercentages }}%</span>
+            <span class="stat-label">עמלה</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-footer">
+       <button class="appointment-btn" (click)="showModal = true">
+  <span class="btn-icon">📅</span>
+  תיאום פגישת ייעוץ
+</button>
+
+@if (showModal) {
+<div class="modal-overlay">
+  <div class="modal-card">
+    <h3>קביעת פגישה עם {{ broker.name }}</h3>
+    
+    <div class="form-group">
+      <label>שם מלא:</label>
+      <input type="text" [(ngModel)]="appointmentName" placeholder="הכנס את שמך">
+    </div>
+
+    <div class="form-group">
+      <label>בחר תאריך:</label>
+      <input type="date" [(ngModel)]="appointmentDate">
+    </div>
+
+    <div class="modal-actions">
+      <button class="confirm-btn" (click)="confirmAppointment()">אישור וקביעה</button>
+      <button class="cancel-btn" (click)="showModal = false">ביטול</button>
+    </div>
+  </div>
+</div>
+}
+      </div>
+    </div>
+  </div>
+}

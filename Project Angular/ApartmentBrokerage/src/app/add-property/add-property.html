@@ -1,0 +1,168 @@
+
+<div class="page-wrapper" dir="rtl">
+  <div class="form-card">
+
+    <!-- Header -->
+    <div class="form-header">
+      <h1>פרסום נכס חדש</h1>
+      <p>מלא את פרטי הנכס לצורך פרסום במערכת</p>
+    </div>
+
+    <form [formGroup]="propertyForm" (ngSubmit)="onSubmit()">
+
+      <!-- מיקום -->
+      <h3 class="section-title">
+        <i class="bi bi-geo-alt"></i>
+        מיקום הנכס
+      </h3>
+
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label">עיר *</label>
+          <input type="text" class="form-control" formControlName="city">
+        </div>
+
+        <div class="col-md-5">
+          <label class="form-label">רחוב *</label>
+          <input type="text" class="form-control" formControlName="street">
+        </div>
+
+        <div class="col-md-3">
+          <label class="form-label">מספר בית</label>
+          <input type="text" class="form-control" formControlName="house_number">
+        </div>
+      </div>
+
+      <!-- מפרט -->
+      <h3 class="section-title">
+        <i class="bi bi-info-circle"></i>
+        מפרט ותמחור
+      </h3>
+
+      <div class="row g-3">
+        <div class="col-md-3">
+          <label class="form-label">חדרים *</label>
+          <input type="number" class="form-control" formControlName="number_of_rooms">
+        </div>
+
+        <div class="col-md-3">
+          <label class="form-label">גודל (מ״ר) *</label>
+          <input type="number" class="form-control" formControlName="property_size">
+        </div>
+
+        <div class="col-md-3">
+          <label class="form-label">סה״כ קומות</label>
+          <input type="number" class="form-control" formControlName="total_floors">
+        </div>
+
+        <div class="col-md-3">
+          <label class="form-label">מחיר (₪) *</label>
+          <input type="number" class="form-control" formControlName="price">
+        </div>
+      </div>
+
+      <!-- סוג / מצב -->
+      <div class="row g-3 mt-2">
+        <div class="col-md-6">
+          <label class="form-label">סוג הנכס *</label>
+          <select class="form-select" formControlName="propertyTypeId">
+            <option [ngValue]="null">בחר סוג</option>
+            <option *ngFor="let t of propertyTypes" [value]="t.PropertyTypeId">
+              {{ t.TypeName }}
+            </option>
+          </select>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">מצב הנכס *</label>
+          <select class="form-select" formControlName="propertyStatusId">
+            <option [ngValue]="null">בחר מצב</option>
+            <option *ngFor="let s of propertyStatuses" [value]="s.StatusId">
+              {{ s.StatusName }}
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <!-- תוספות -->
+      <div class="row mt-4">
+        <div class="col-md-6">
+          <label class="form-label">כיווני אוויר</label>
+          <div class="option-box">
+            <div *ngFor="let d of airDirections" class="form-check">
+              <input type="checkbox" class="form-check-input"
+                     [value]="d.id"
+                     (change)="onCheckboxChange($event, 'selectedAirDirections')">
+              <label class="form-check-label">{{ d.direction }}</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">תוספות</label>
+          <div class="option-box">
+            <div *ngFor="let f of featuresList" class="form-check">
+              <input type="checkbox" class="form-check-input"
+                     [value]="f.FeatureId"
+                     (change)="onCheckboxChange($event, 'selectedFeatures')">
+              <label class="form-check-label">{{ f.FeatureName }}</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+     
+      <div class="form-check form-switch mt-4">
+        <input type="checkbox" class="form-check-input" formControlName="open_view">
+        <label class="form-check-label">נוף פתוח</label>
+      </div>
+
+      <!-- מתווך -->
+      <h3 class="section-title">
+        <i class="bi bi-person"></i>
+        בחירת מתווך *
+      </h3>
+
+      <div class="broker-list">
+        <div *ngFor="let broker of brokers"
+             class="broker-card"
+             [class.selected]="propertyForm.get('brokerId')?.value === broker.idBroker"
+             (click)="selectBroker(broker.idBroker)">
+
+          <div>
+            <strong>{{ broker.name }}</strong>
+            <div class="text-muted small">{{ broker.phoneNumber }}</div>
+          </div>
+
+          <div class="text-end small">
+            <div>מכירות: {{ broker.NumberOfSales }}</div>
+            <div>עמלה: {{ broker.BrokeragePercentages }}%</div>
+          </div>
+        </div>
+      </div>
+
+      <input type="hidden" formControlName="brokerId">
+
+      <!-- מדיה -->
+      <h3 class="section-title">
+        <i class="bi bi-images"></i>
+        מדיה
+      </h3>
+
+      <div class="upload-zone" (click)="fileInput.click()">
+        <input type="file" #fileInput hidden multiple (change)="onFileSelected($event)">
+        <p>לחצי או גררי קבצים להעלאה</p>
+        <small *ngIf="selectedFiles.length > 0">
+          נבחרו {{ selectedFiles.length }} קבצים
+        </small>
+      </div>
+
+      <!-- שליחה -->
+      <div class="text-center mt-5">
+        <button class="submit-btn" type="submit" [disabled]="propertyForm.invalid">
+          פרסם נכס
+        </button>
+      </div>
+
+    </form>
+  </div>

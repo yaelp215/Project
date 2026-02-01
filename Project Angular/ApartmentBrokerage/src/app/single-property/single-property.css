@@ -1,0 +1,208 @@
+.details-container {
+  max-width: 1100px;
+  margin: 2rem auto;
+  direction: rtl;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.action-bar {
+  margin-bottom: 1rem;
+}
+
+
+
+.btn-back:hover { background: #2980b9; }
+
+.property-sheet {
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  overflow: hidden;
+  padding: 2rem;
+}
+
+.header-section {
+  border-bottom: 2px solid #f0f0f0;
+  padding-bottom: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.badge-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.badge {
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.type { background: #e1f5fe; color: #0288d1; }
+.status { background: #e8f5e9; color: #388e3c; }
+
+.main-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 2rem;
+}
+
+@media (max-width: 768px) {
+  .main-grid { grid-template-columns: 1fr; }
+}
+
+.gallery-container img {
+  width: 100%;
+  border-radius: 10px;
+  object-fit: cover;
+  max-height: 450px;
+}
+
+.price-box {
+  background: #f8f9fa;
+  padding: 1.5rem;
+  border-radius: 10px;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.price-value {
+  display: block;
+  font-size: 2.2rem;
+  color: #2c3e50;
+  font-weight: 800;
+}
+
+.specs-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.spec-item {
+  background: #fff;
+  border: 1px solid #eee;
+  padding: 10px;
+  border-radius: 5px;
+}
+
+.features-section {
+  margin-top: 2rem;
+  padding: 1rem;
+  background: #fffbe6;
+  border-right: 4px solid #ffe58f;
+}
+
+.features-text {
+  line-height: 1.6;
+  color: #856404;
+}
+/* --- עיצוב הגלריה והתמונות הקטנות --- */
+
+.main-image-wrapper {
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+.main-featured-image {
+  width: 100%;
+  height: 400px; /* גובה קבוע לתמונה הראשית */
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.thumbnails-strip {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto; /* מאפשר גלילה הצידה אם יש הרבה תמונות */
+  padding: 10px 0;
+  scrollbar-width: thin;
+}
+
+.thumb-item {
+  width: 80px;      /* גודל התמונה הקטנה */
+  height: 60px;
+  flex-shrink: 0;   /* מונע מהתמונות להתכווץ */
+  cursor: pointer;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 3px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.thumb-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.thumb-item:hover {
+  transform: translateY(-2px);
+}
+
+.thumb-item.active {
+  border-color: #3498db; /* צבע כחול לתמונה שנבחרה */
+  opacity: 0.8;
+}
+
+/* עיצוב נוסף למפרט (Specs) */
+.specs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin: 1.5rem 0;
+}
+
+.spec-label {
+  display: block;
+  font-size: 0.85rem;
+  color: #7f8c8d;
+}
+
+.spec-val {
+  font-weight: bold;
+  font-size: 1.1rem;
+  color: #2c3e50;
+}
+
+.BTN {
+    display: flex;
+    gap: 12px;           /* רווח בין הכפתורים */
+    width: 100%;         /* שיתפרסו על כל רוחב העמודה */
+    margin-top: 20px;
+}
+
+.BTN button {
+    flex: 1;             /* גורם לשני הכפתורים להיות באותו אורך בדיוק */
+    height: 45px;        /* גובה אחיד */
+    border-radius: 8px;  /* פינות מעוגלות */
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: 0.3s ease;
+}
+
+/* כפתור מתווך - כחול כהה */
+.btn-contact {
+    background-color: #1a2b4c;
+    color: white;
+}
+
+/* כפתור עריכה - כחול פלדה (גוון אחר) */
+.edit-btn {
+    background-color: #4a6fa5;
+    color: white;
+}ש
+
+/* אפקט מעבר עכבר לשניהם */
+.BTN button:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}

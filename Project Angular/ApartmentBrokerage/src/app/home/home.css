@@ -1,0 +1,99 @@
+/* 
+
+
+
+*/
+
+
+/* פריסה כללית - Flexbox כדי שהתפריט יהיה בצד */
+.main-layout {
+  display: flex;
+  direction: rtl;
+  background-color: #f8f9fa;
+  min-height: 100vh;
+}
+
+/* עיצוב תפריט החיפוש הצדי */
+.sidebar-wrapper {
+  width: 300px;
+  background-color: #1a2b56; /* כחול רימקס כהה */
+  color: white;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+}
+
+/* אזור התוכן הראשי */
+.content-area {
+  flex: 1;
+  padding: 30px;
+}
+
+.header-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+/* עיצוב כרטיסי הנכסים */
+.property-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 25px;
+}
+
+.property-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+
+.property-card:hover {
+  transform: translateY(-5px);
+}
+
+.image-container {
+  position: relative;
+  height: 200px;
+}
+
+.image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+body {
+    /* נניח שגובה התפריט הוא 80 פיקסלים */
+    padding-top: 120px; 
+}
+
+
+.card-details {
+  padding: 15px;
+}
+
+.price {
+  font-size: 22px;
+  color: #1a2b56;
+  margin: 0;
+  font-weight: bold;
+}
+
+.address {
+  color: #666;
+  margin: 5px 0 15px 0;
+}
+
+.specs {
+  display: flex;
+  gap: 15px;
+  border-top: 1px solid #eee;
+  padding-top: 10px;
+  font-size: 14px;
+}
+

@@ -1,0 +1,106 @@
+/* קונטיינר ראשי */
+.filter-sidebar {
+    background: rgba(255, 255, 255, 0.05); /* אפקט זכוכית */
+    backdrop-filter: blur(10px);
+    border-radius: 24px; /* פינות מעוגלות מאוד */
+    padding: 25px;
+    color: white;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    max-width: 300px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    height: auto;           /* מאפשר לו לגדול לפי התוכן */
+    max-height: 90vh;       /* מגביל ל-90% מגובה המסך כדי שלא יצא מהגבולות */
+    overflow-y: auto;       /* מוסיף פס גלילה פנימי רק אם צריך */
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* כותרות קבוצה */
+.filter-group {
+    margin-bottom: 25px;
+}
+
+.filter-group h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: #e0e0e0;
+    display: flex;
+    align-items: center;
+}
+
+/* שדות קלט (אינפוטים) */
+input[type="text"], 
+input[type="number"] {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1.5px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    border-radius: 12px; /* עיגול עדין ויפה */
+    padding: 12px 15px;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+input:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.15);
+    border-color: #00d4ff; /* צבע פוקוס מודרני */
+    box-shadow: 0 0 10px rgba(0, 212, 255, 0.2);
+}
+
+/* רשימת ערים */
+.cities-grid {
+    max-height: 180px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-right: 5px;
+}
+
+/* עיצוב פס הגלילה של הערים */
+.cities-grid::-webkit-scrollbar {
+    width: 4px;
+}
+.cities-grid::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.2);
+    border-radius: 10px;
+}
+
+.cities-grid label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+}
+
+.cities-grid label:hover {
+    color: #00d4ff;
+}
+
+/* סליידרים (Range) */
+input[type="range"] {
+    width: 100%;
+    height: 6px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 5px;
+    accent-color: #00d4ff; /* תכלת מודרני במקום אדום */
+    cursor: pointer;
+}
+
+.price-labels, .size-info {
+    margin-top: 10px;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.price-value {
+    color: #00d4ff;
+    font-weight: bold;
+    margin-right: 5px;
+}

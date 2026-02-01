@@ -1,0 +1,80 @@
+<!-- 
+<div class="container">
+  <h1>רשימת נכסים למכירה</h1>
+  
+
+  <button class="btn btn-primary" routerLink="/add-property">
+    פרסום נכס חדש
+  </button>
+
+  <div class="property-grid">
+    @for (item of properties; track $index) {
+      <div class="card" [routerLink]="['/property-details', item.PropertyID]" style="cursor: pointer;"> 
+        
+        <div class="card-image">
+        <img [src]="getImageUrl(item.photos_and_videos)" 
+     alt="תמונת נכס ב{{item.city}}" 
+     class="property-thumb"
+     style="width: 100%; height: 200px; object-fit: cover;">
+        </div>
+
+        <div class="card-content">
+          <h3>{{ item.street }} {{ item.house_number }}, {{ item.city }}</h3>
+          
+          <div class="info-row">
+            <p><strong>מחיר:</strong> {{ item.price | number }} ₪</p>
+            <p><strong>חדרים:</strong> {{ item.number_of_rooms }}</p>
+          </div>
+
+          <div class="info-row">
+            <p><strong>קומה:</strong> {{ item.total_floors }}</p>
+            <p><strong>נוף פתוח:</strong> {{ item.open_view ? 'יש' : 'אין' }}</p>
+          </div>
+        </div>
+
+      </div>
+    } @empty {
+      <div class="no-data">
+        <p>טוען נתונים מהשרת... (או שאין נכסים להצגה)</p>
+      </div>
+    }
+  </div>
+</div>
+
+<app-filter-bar (onFilterChange)="updateProperties($event)"></app-filter-bar> -->
+
+
+
+<div class="main-layout">
+  <aside class="sidebar-wrapper">
+    <app-filter-bar (onFilterChange)="updateProperties($event)"></app-filter-bar>
+  </aside>
+
+  <main class="content-area">
+    <div class="header-section">
+      <h1>רשימת נכסים למכירה</h1>
+   
+    </div>
+
+    <div class="property-grid">
+      @for (item of properties; track $index) {
+        <div class="property-card" [routerLink]="['/property-details', item.PropertyID]">
+          <div class="image-container">
+            <img [src]="getImageUrl(item.photos_and_videos)" alt="נכס">
+            
+          </div>
+          <div class="card-details">
+            <h3 class="price">{{ item.price | number }} ₪</h3>
+            <p class="address">{{ item.street }} {{ item.house_number }}, {{ item.city }}</p>
+            <div class="specs">
+              <span><strong>{{ item.number_of_rooms }}</strong> חד'</span>
+              <span><strong>{{ item.total_floors }}</strong> קומה</span>
+              <span><strong>180</strong> מ"ר</span> </div>
+          </div>
+        </div>
+      } @empty {
+        <div class="no-data">מחפש עבורך את הנכסים הטובים ביותר...</div>
+      }
+    </div>
+  </main>
+</div>

@@ -1,0 +1,63 @@
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #1a2b4c;
+    height: 70px;
+    padding: 0 30px;
+    position: fixed;
+    top: 0; width: 100%; z-index: 1000;
+    direction: rtl;
+}
+
+/* לוגו גדול שיוצא מהסרגל */
+.nav-left {
+    flex: 1;
+    display: flex;
+    justify-content: flex-start;
+}
+
+.logo-container {
+    position: relative;
+    top: 15px; /* דוחף אותו למטה שיחרוג מהקו */
+}
+
+.logo-img {
+    height: 100px; /* הגודל שביקשת */
+    width: auto;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2)); /* צל שיראו אותו על הרקע */
+}
+
+/* הקישורים במרכז */
+.nav-center {
+    flex: 2;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.nav-center a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* עיצוב קישור פעיל - כדי שהמשתמש ידע איפה הוא */
+.active-link {
+    color: #ff4d4d !important; 
+    border-bottom: 2px solid #ff4d4d;
+}
+
+/* סלוגן בשמאל */
+.nav-right {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.career-link {
+    color: white;
+    font-size: 13px;
+    font-style: italic;
+    opacity: 0.8;
+}

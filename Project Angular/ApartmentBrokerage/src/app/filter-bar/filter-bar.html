@@ -1,0 +1,55 @@
+<div class="filter-sidebar">
+  
+  <div class="filter-group">
+    <h3>חיפוש חופשי</h3>
+    <div class="input-wrapper">
+      <input type="text" [(ngModel)]="filters['searchText']" (input)="applyFilters()" placeholder="רחוב או עיר...">
+      <i class="search-icon">🔍</i>
+    </div>
+  </div>
+
+  <div class="filter-group">
+    <h3>ערים</h3>
+    <div class="cities-grid">
+      <label><input type="checkbox" (change)="onCityChange('ירושלים', $event)"> ירושלים</label>
+      <label><input type="checkbox" (change)="onCityChange('תל אביב', $event)"> תל אביב</label>
+      <label><input type="checkbox" (change)="onCityChange('חיפה', $event)"> חיפה</label>
+      <label><input type="checkbox" (change)="onCityChange('טבריה', $event)"> טבריה</label>
+      <label><input type="checkbox" (change)="onCityChange('בני ברק', $event)"> בני ברק</label>
+      <label><input type="checkbox" (change)="onCityChange('פתח תקווה', $event)"> פתח תקווה</label>
+      <label><input type="checkbox" (change)="onCityChange('רמת השרון', $event)"> רמת השרון</label>
+      <label><input type="checkbox" (change)="onCityChange('גבעתיים', $event)"> גבעתיים</label>
+      <label><input type="checkbox" (change)="onCityChange('נתניה', $event)"> נתניה</label>
+      <label><input type="checkbox" (change)="onCityChange('הרצליה', $event)"> הרצליה</label>
+      <label><input type="checkbox" (change)="onCityChange('אשדוד', $event)"> אשדוד</label>
+    </div>
+  </div>
+
+  <div class="filter-group">
+    <h3>מספר חדרים (מינימום)</h3>
+    <input type="number" [(ngModel)]="filters['rooms']" (change)="applyFilters()" placeholder="לדוגמא: 3">
+  </div>
+
+  <div class="filter-group">
+    <h3>מספר קומה מינמלי עבורך</h3>
+    <input type="text" [(ngModel)]="filters['floors']" (input)="applyFilters()" placeholder="לדוגמא: 4">
+  </div>
+
+  <div class="filter-group">
+    <h3>טווח מחירים (ILS)</h3>
+    <div class="price-range">
+      <input type="range" min="0" max="10000000" [(ngModel)]="filters['maxPrice']" (change)="applyFilters()">
+      <div class="price-labels">
+        <span>עד:</span>
+        <span class="price-value">₪{{filters['maxPrice'] | number}}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="filter-group">
+    <h3>גודל דירה (מ"ר)</h3>
+    <input type="range" min="0" max="500" [(ngModel)]="filters['minSize']" (change)="applyFilters()">
+    <p class="size-info">מינימום: <strong>{{filters['minSize']}}</strong> מ"ר</p>
+  </div>
+
+</div>

@@ -1,0 +1,199 @@
+/* =========================
+   Layout כללי
+========================= */
+.page-wrapper {
+  min-height: 100vh;
+  background: #eef2f7;
+  /* רקע מעט כחלחל בהיר מאוד */
+  padding: 48px 20px;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  color: #1e3a8a;
+  /* כחול כהה לטקסט כללי */
+}
+
+/* שנה את הערך הזה כדי להרחיק שורות אחת מהשנייה */
+.row.g-3 {
+  --bs-gutter-y: 2.5rem;
+  /* הגדלנו מ-1.5 ל-2 */
+  margin-bottom: 30px;
+}
+
+/* =========================
+   כרטיס הטופס
+========================= */
+.form-card {
+  max-width: 900px;
+  margin: auto;
+  background: #fffdf9;
+  /* צבע שמנת עדין */
+  border-radius: 24px;
+  /* פינות מעוגלות יותר למראה מודרני */
+  padding: 50px;
+  box-shadow: 0 20px 40px rgba(30, 58, 138, 0.1);
+  /* צל כחלחל רך */
+  border: 1px solid #f0e6d2;
+  /* מסגרת שמנת דקה */
+}
+
+/* =========================
+   כותרת
+========================= */
+.form-header {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.form-header h1 {
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: #0f172a;
+  /* כחול כהה מאוד */
+  letter-spacing: -0.5px;
+}
+
+.form-header p {
+  font-size: 1.1rem;
+  color: #64748b;
+}
+
+/* =========================
+   כותרות מקטעים
+========================= */
+.section-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 40px 0 20px;
+  color: #1e40af;
+  /* כחול רויאל */
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-title i {
+  color: #2563eb;
+}
+
+/* ריווח בין הלייבל לאינפוט */
+.form-label {
+  display: block; /* מוודא שהלייבל מעל האינפוט ולא לצידו */
+  margin-bottom: 10px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.form-control,
+.form-select {
+  width: 30%; 
+  display: block;
+  border-radius: 12px;
+  border: 1.5px solid #e2e8f0;
+  padding: 14px 18px;
+  font-size: 1rem;
+  background-color: #ffffff;
+  transition: all 0.3s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+  outline: none;
+}
+
+/* =========================
+   כרטיסי מתווכים (Broker Cards)
+========================= */
+.broker-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  margin-bottom: 12px;
+  background: #ffffff;
+  border: 2px solid #f1f5f9;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.broker-card:hover {
+  border-color: #cbd5e1;
+}
+
+.broker-card.selected {
+  border-color: #2563eb;
+  background: #eff6ff;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08);
+}
+
+/* =========================
+   אזור העלאה
+========================= */
+.upload-zone {
+  margin-top: 15px;
+  padding: 40px;
+  border-radius: 18px;
+  border: 2px dashed #cbd5e1;
+  background: #f8fafc;
+  color: #475569;
+  font-weight: 500;
+}
+
+/* =========================
+   כפתור שליחה - כחול יוקרתי
+========================= */
+.submit-btn {
+  margin-top: 50px;
+  width: 100%;
+  max-width: 300px;
+  /* כפתור ממורכז ולא ענק מדי */
+  padding: 16px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border-radius: 50px;
+  /* כפתור מעוגל "Pill" */
+  border: none;
+  background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+  color: #ffffff;
+  box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.3);
+}
+
+/* =========================
+   סידור תיבות הסימון ב-2 טורים
+========================= */
+.option-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  /* חלוקה ל-2 טורים שווים */
+  gap: 12px;
+  /* רווח בין הפריטים */
+  background: #fdfbf7;
+  /* גוון שמנת עדין לרקע התיבה */
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  margin-top: 10px;
+}
+
+/* מוודא שהפריטים בתוך התיבה מיושרים לימין בגלל ה-RTL */
+.form-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 0;
+  /* ה-gap של הגריד כבר מטפל בריווח */
+}
+
+/* תיקון קטן לצ'קבוקס עצמו */
+.form-check-input {
+  margin-top: 0;
+  cursor: pointer;
+}
